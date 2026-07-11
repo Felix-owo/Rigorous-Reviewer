@@ -6,6 +6,8 @@
 
 **Manuscript material reviewed:** synthetic abstract, figures, methods summary, and benchmark description
 
+**Runtime profile:** manuscript_full
+
 **Reviewer stance:** Comprehensive top-journal-level review.
 
 ## 1) Category Scores
@@ -21,6 +23,7 @@
 
 - Contract status: locked.
 - Material basis: synthetic abstract, figures, methods summary, and benchmark description.
+- Missing decisive material: none.
 - Central claim dependency: C1, pathway X is a causal driver of phenotype Y.
 - Decisive evidence threshold: perturbing pathway X changes phenotype Y in the predicted direction and rescue restores the phenotype.
 - Failure condition: absence of perturbation/rescue or equivalent causal design keeps the causal mechanism claim at Major Revision or forces claim narrowing.

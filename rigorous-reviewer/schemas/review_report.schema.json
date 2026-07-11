@@ -3,19 +3,200 @@
   "$id": "review_report.schema.json",
   "type": "object",
   "required": [
-    "category_scores",
+    "runtime_profile",
     "pre_review_contract",
     "claim_maturity_gate",
-    "field_evidence_map",
-    "calibration",
-    "reviewer_panel_synthesis",
     "issues",
-    "revision_actions",
     "evidence_ledger",
     "red_line_self_audit",
     "overall_recommendation"
   ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "runtime_profile": {
+            "const": "manuscript_full"
+          }
+        },
+        "required": [
+          "runtime_profile"
+        ]
+      },
+      "then": {
+        "required": [
+          "category_scores",
+          "field_evidence_map",
+          "calibration",
+          "reviewer_panel_synthesis",
+          "revision_actions"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "runtime_profile": {
+            "const": "delta_review"
+          }
+        },
+        "required": [
+          "runtime_profile"
+        ]
+      },
+      "then": {
+        "required": [
+          "delta_review_trace"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "pre_review_contract": {
+            "properties": {
+              "contract_status": {
+                "const": "partial_material_contract"
+              }
+            },
+            "required": [
+              "contract_status"
+            ]
+          }
+        },
+        "required": [
+          "pre_review_contract"
+        ]
+      },
+      "then": {
+        "properties": {
+          "overall_recommendation": {
+            "enum": [
+              "Insufficient Information",
+              "信息不足"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "not": {
+        "properties": {
+          "pre_review_contract": {
+            "properties": {
+              "contract_status": {
+                "const": "draft"
+              }
+            },
+            "required": [
+              "contract_status"
+            ]
+          }
+        },
+        "required": [
+          "pre_review_contract"
+        ]
+      }
+    }
+  ],
   "properties": {
+    "runtime_profile": {
+      "enum": [
+        "claim_gate",
+        "manuscript_full",
+        "delta_review"
+      ]
+    },
+    "delta_review_trace": {
+      "type": "object",
+      "required": [
+        "prior_review_id",
+        "prior_contract_status",
+        "changed_artifact_ids",
+        "affected_claim_ids",
+        "prior_open_finding_ids",
+        "resolved_finding_ids",
+        "unchanged_open_finding_ids",
+        "new_finding_ids",
+        "stale_finding_ids",
+        "evidence_delta"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "prior_review_id": {
+          "type": "string",
+          "minLength": 2
+        },
+        "prior_contract_status": {
+          "enum": [
+            "locked",
+            "amended"
+          ]
+        },
+        "changed_artifact_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "affected_claim_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "prior_open_finding_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "resolved_finding_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "unchanged_open_finding_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "new_finding_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "stale_finding_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "evidence_delta": {
+          "type": "string",
+          "minLength": 8
+        }
+      }
+    },
     "category_scores": {
       "type": "array",
       "minItems": 1,
@@ -136,7 +317,7 @@
     },
     "issues": {
       "type": "array",
-      "minItems": 1,
+      "minItems": 0,
       "items": {
         "$ref": "issue.schema.json"
       }
@@ -158,9 +339,17 @@
     "overall_recommendation": {
       "enum": [
         "Accept",
+        "接受",
+        "接收",
         "Minor Revision",
+        "小修",
         "Major Revision",
-        "Reject"
+        "大修",
+        "Reject",
+        "拒稿",
+        "拒绝",
+        "Insufficient Information",
+        "信息不足"
       ]
     }
   },

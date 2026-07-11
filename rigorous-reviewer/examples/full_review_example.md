@@ -13,6 +13,8 @@ write every issue as a professional issue block with an evidence ledger.
 
 **Manuscript material reviewed:** main text, figures, methods, and stated code availability
 
+**Runtime profile:** manuscript_full
+
 **Reviewer stance:** Comprehensive top-journal-level review.
 
 ## 1) Category Scores
@@ -34,6 +36,7 @@ write every issue as a professional issue block with an evidence ledger.
 
 ## 2) Pre-Review Contract Snapshot
 - Contract status: locked.
+- Missing decisive material: none.
 - Material basis: main text, figures, methods, and stated code availability.
 - Central claim dependency: C1, model-selected features identify a causal
   disease mechanism.

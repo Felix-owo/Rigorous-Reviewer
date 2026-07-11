@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "profiles": {
+    "claim_gate": {
+      "required_resources": [
+        "references/runtime_profiles.md",
+        "references/runtime_profiles.json",
+        "references/reviewer_rigor_contract.md",
+        "references/agent_behavior_core.md",
+        "references/rubric.json",
+        "references/claim_maturity_gate.md",
+        "references/pre_review_contract_protocol.md",
+        "references/final_verification_contract.md"
+      ],
+      "optional_resources": [
+        "references/issue_traceability_and_scope_discipline.md",
+        "references/six_domain_review_standards.md",
+        "references/cross_skill_claim_readout_handoff.md",
+        "references/figure_claim_audit.md",
+        "references/evidence_isolation_policy.md",
+        "references/cns_reviewer_requirements.md",
+        "references/manuscript_rhetoric_vs_evidence.md",
+        "references/chinese_researcher_mode.md"
+      ],
+      "max_required_resources": 8,
+      "max_optional_resources": 2,
+      "max_loaded_characters": 48000
+    },
+    "manuscript_full": {
+      "required_resources": [
+        "references/runtime_profiles.md",
+        "references/runtime_profiles.json",
+        "references/reviewer_rigor_contract.md",
+        "references/agent_behavior_core.md",
+        "references/issue_traceability_and_scope_discipline.md",
+        "references/rubric.json",
+        "references/claim_maturity_gate.md",
+        "references/final_verification_contract.md",
+        "references/reviewer_panel_protocol.md",
+        "references/failure_mode_playbook.md",
+        "references/calibration_protocol.md",
+        "references/article_specific_literature_mapping.md",
+        "references/reviewer_output_standards.md",
+        "templates/review_report_template.md",
+        "references/pre_review_contract_protocol.md",
+        "references/cns_reviewer_requirements.md",
+        "references/six_domain_review_standards.md",
+        "templates/comment_templates.json",
+        "templates/search_hints.json",
+        "references/evidence_isolation_policy.md"
+      ],
+      "optional_resources": [
+        "references/phase_boundary_rules.md",
+        "references/cross_skill_claim_readout_handoff.md",
+        "references/figure_claim_audit.md",
+        "references/manuscript_rhetoric_vs_evidence.md",
+        "references/external_scientific_skills_bridge.md",
+        "references/mcp_tool_use_policy.md",
+        "references/chinese_researcher_mode.md",
+        "references/revision_response_bridge.md",
+        "templates/review_to_revision_plan.md"
+      ],
+      "max_required_resources": 20,
+      "max_optional_resources": 4,
+      "max_loaded_characters": 145000
+    },
+    "delta_review": {
+      "required_resources": [
+        "references/runtime_profiles.md",
+        "references/runtime_profiles.json",
+        "references/reviewer_rigor_contract.md",
+        "references/agent_behavior_core.md",
+        "references/rubric.json",
+        "references/claim_maturity_gate.md",
+        "references/pre_review_contract_protocol.md",
+        "references/final_verification_contract.md",
+        "templates/delta_review_trace_template.md"
+      ],
+      "optional_resources": [
+        "references/issue_traceability_and_scope_discipline.md",
+        "references/six_domain_review_standards.md",
+        "references/cross_skill_claim_readout_handoff.md",
+        "references/figure_claim_audit.md",
+        "references/evidence_isolation_policy.md",
+        "references/cns_reviewer_requirements.md",
+        "references/manuscript_rhetoric_vs_evidence.md",
+        "references/chinese_researcher_mode.md",
+        "references/phase_boundary_rules.md"
+      ],
+      "max_required_resources": 9,
+      "max_optional_resources": 2,
+      "max_loaded_characters": 49000
+    }
+  }
+}

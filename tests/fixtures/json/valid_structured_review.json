@@ -1,4 +1,5 @@
 {
+  "runtime_profile": "manuscript_full",
   "category_scores": [
     {
       "category": "decisive_evidence",
@@ -8,7 +9,7 @@
   ],
   "pre_review_contract": {
     "review_id": "synthetic-causal-mechanism",
-    "skill_version": "rigorous-reviewer v2.3.1",
+    "skill_version": "rigorous-reviewer v2.4.0",
     "contract_status": "locked",
     "material_basis": {
       "materials_available": [

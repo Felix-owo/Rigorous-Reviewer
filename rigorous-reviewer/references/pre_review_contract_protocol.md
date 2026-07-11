@@ -52,3 +52,10 @@ contract.
 - A locked reporting-only condition cannot be inflated into rejection unless it
   also threatens interpretation, reproducibility, ethics, safety, or evidence
   traceability.
+- A `partial_material_contract` with missing decisive material requires
+  `Insufficient Information`; it must not be forced into Accept, Minor Revision,
+  Major Revision, or Reject. The reviewer may still report bounded findings that
+  are directly supported by the supplied material.
+- Every `missing_decisive_material` item must name a concrete file, figure,
+  method, dataset, result, proof, or code artifact. Empty strings, placeholders,
+  `none`, `unknown`, and `TBD` are invalid missing-material records.

@@ -16,8 +16,9 @@ engineering signal, not a scientific-evidence score.
 | Module | Status | Evidence | Notes |
 |---|---|---|---|
 | reviewer_rigor_contract | Stable | Core activation file | Non-negotiable review depth. |
-| reviewer_panel_protocol | Stable | Core activation file | Six-perspective review pass. |
-| failure_mode_playbook | Stable | Core activation file | Final anti-slop audit. |
+| runtime_profiles | Beta | Package and routing tests | Needs token/call measurements on model runs. |
+| reviewer_panel_protocol | Stable | `manuscript_full` activation file | Six-perspective review pass. |
+| failure_mode_playbook | Stable | Full-review activation file | Final anti-slop audit. |
 | rubric / comment_templates | Stable | Existing schemas/templates | Severity and issue anatomy. |
 | external_scientific_skills_bridge | Beta | Optional companion policy | Cross-host companion behavior depends on visible tools. |
 | mcp_tool_use_policy | Beta | Optional host policy | MCP availability varies by host. |

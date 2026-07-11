@@ -1,5 +1,53 @@
 # Changelog
 
+## v2.4.0
+
+Behavioral contracts, strict-by-default validation, and cross-skill schema
+compatibility release.
+
+- Makes scientific checks the default for Markdown and structured JSON reports;
+  retains `--strict` as a compatibility flag and adds explicit `--lenient` only
+  for legacy, non-decision drafts.
+- Adds `Insufficient Information` and blocks forced editorial recommendations
+  when decisive manuscript material is missing.
+- Adds profile-aware `claim_gate`, `manuscript_full`, and `delta_review` routing;
+  the default no longer loads or runs the six-role panel without an explicit or
+  risk-based escalation.
+- Strengthens semantic-lite scoring by linking expected concepts to explicit
+  findings, severity, bidirectional decisive readouts, evidence support, and the
+  final recommendation; reports conservative finding-precision and unsupported-
+  finding proxies.
+- Adds adversarial keyword-stuffing, Chinese-output, no-problem negative, and
+  hallucinated-finding regression coverage. No model outputs or performance
+  scores are claimed for this release.
+- Synchronizes the claim-readout handoff with canonical contract `1.0.0`, closes
+  undeclared root/item fields, enforces source-ID uniqueness and minimum length,
+  and limits extensions to reviewer-specific namespaces.
+- Gives the Rigorous Reviewer issue schema a domain-specific stable URN and adds
+  local `$defs`, `const`, `additionalProperties`, and `uniqueItems` support to the
+  portable structured-review linter.
+- Separates installed-package self-validation from repository-only release
+  checks and verifies copied package artifacts without repository metadata.
+- Normalizes English and Chinese recommendation labels without allowing
+  cross-line rationale prose to masquerade as the selected decision; draft and
+  partial/missing-material contracts now share one final-decision gate. Exactly
+  one recommendation is allowed, and unresolved Critical/Major findings block
+  Accept and Minor Revision.
+- Adds a profile-aware structured `delta_review_trace`, a compact Markdown delta
+  trace template, disjoint exact prior-finding partitioning, and reproducible
+  per-profile resource/character budgets calculated from all required resources
+  plus the largest allowed optional resources.
+- Pins the canonical handoff schema SHA-256 inside package and release checks,
+  requires the bundled canonical checker, and marks lenient outputs
+  `decision_eligible=false`.
+- Adds a term-complete pseudo-reasoning adversarial benchmark gate and explicitly
+  requires finding-linked severity, evidence with stable source/artifact handle,
+  implication, and decisive test. Semantic-lite results remain lexical/structural
+  regression proxies that require expert adjudication.
+- Rejects empty, placeholder, unknown, or `TBD` decisive-material entries and
+  expands installed-package dependency-closure checks for linter schemas,
+  checkers, templates, and regression fixtures.
+
 ## v2.3.1
 
 Validation hardening patch.

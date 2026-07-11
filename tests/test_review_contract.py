@@ -1,9 +1,9 @@
-from pathlib import Path
+import json
 import subprocess
 import sys
 import tempfile
 import unittest
-
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CHECK_CONTRACT = ROOT / "rigorous-reviewer" / "scripts" / "check_review_contract.py"
@@ -15,8 +15,7 @@ def run_script(script, *args):
         [sys.executable, "-S", str(script), *map(str, args)],
         cwd=ROOT,
         text=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
+        capture_output=True,
     )
 
 
@@ -35,6 +34,29 @@ class ReviewContractTests(unittest.TestCase):
             result = run_script(CHECK_CONTRACT, path)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("partial_material_contract requires missing_decisive_material", result.stderr)
+
+    def test_named_missing_material_requires_partial_contract_status(self):
+        contract = json.loads(VALID_CONTRACT.read_text(encoding="utf-8"))
+        contract["material_basis"]["missing_decisive_material"] = ["source data"]
+        with tempfile.TemporaryDirectory() as tmpdir:
+            path = Path(tmpdir) / "locked_missing.json"
+            path.write_text(json.dumps(contract), encoding="utf-8")
+            result = run_script(CHECK_CONTRACT, path)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("requires contract_status partial_material_contract", result.stderr)
+
+    def test_missing_material_items_must_name_concrete_artifacts(self):
+        contract = json.loads(VALID_CONTRACT.read_text(encoding="utf-8"))
+        contract["contract_status"] = "partial_material_contract"
+        with tempfile.TemporaryDirectory() as tmpdir:
+            for index, value in enumerate(["", "<missing data>", "unknown"]):
+                candidate = json.loads(json.dumps(contract))
+                candidate["material_basis"]["missing_decisive_material"] = [value]
+                path = Path(tmpdir) / f"invalid_missing_{index}.json"
+                path.write_text(json.dumps(candidate), encoding="utf-8")
+                result = run_script(CHECK_CONTRACT, path)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("must name a concrete missing artifact", result.stderr)
 
 
 if __name__ == "__main__":

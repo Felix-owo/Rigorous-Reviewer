@@ -10,7 +10,7 @@ This overlay adds explicit trigger-keyword routing for `rigorous-reviewer`.
 - `rigorous-reviewer/scripts/apply_trigger_keywords.py` — deterministic patcher for `SKILL.md`.
 - `tests/test_trigger_keywords.py` — unit tests for the registry and patcher.
 
-## Maintain in v2.3.1
+## Maintain in v2.4.0
 
 After editing trigger terms, run:
 
@@ -22,7 +22,7 @@ Then verify:
 
 ```bash
 python rigorous-reviewer/scripts/apply_trigger_keywords.py --skill-md rigorous-reviewer/SKILL.md --check
-python rigorous-reviewer/scripts/check_installable_skill.py --skill-dir rigorous-reviewer
+python rigorous-reviewer/scripts/check_installable_skill.py --package-dir rigorous-reviewer
 python -m unittest discover -s tests
 ```
 

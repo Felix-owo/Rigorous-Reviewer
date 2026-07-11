@@ -2,6 +2,11 @@
 
 This benchmark track contains public-source case cards rather than private manuscripts or copyrighted full-text articles.
 
+The semantic-lite score is a deterministic regression proxy, not an expert
+scientific-validity metric. Lexical linkage, artifact/source markers, severity,
+and bidirectional readout checks can reject obvious gaming, but every reported
+pass and every unsupported-finding proxy still requires expert adjudication.
+
 Each case is a short, paraphrased review scenario anchored to public standards, public controversies, or public reporting guidelines. It is intended to test whether the reviewer skill can identify classes of scientific-review failure modes, not to reproduce or republish original articles.
 
 ## Rules

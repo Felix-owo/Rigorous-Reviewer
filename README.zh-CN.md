@@ -4,8 +4,8 @@
 
 [![License: MPL-2.0](https://img.shields.io/badge/License-MPL--2.0-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Standard-Agent_Skills-blueviolet.svg)](https://agentskills.io/specification)
-[![Version](https://img.shields.io/badge/Version-v2.3.1-blue.svg)](CHANGELOG.md)
-[![Python](https://img.shields.io/badge/Python-3.10--3.12-3776AB.svg)](pyproject.toml)
+[![Version](https://img.shields.io/badge/Version-v2.4.0-blue.svg)](CHANGELOG.md)
+[![Python](https://img.shields.io/badge/Python-3.10--3.13-3776AB.svg)](pyproject.toml)
 [![Works with](https://img.shields.io/badge/Works_with-Codex_%7C_Claude_Code_%7C_Cursor-blue.svg)](docs/compatibility/agent_matrix.md)
 
 `Rigorous Reviewer` 是一个可移植的 Agent Skill，用于顶刊级严格科学审稿。
@@ -21,9 +21,9 @@ agent host 安装。该 skill 支持 MCP-aware 工作流，但不捆绑、也不
 本仓库包含一个可安装的 skill 包 `rigorous-reviewer/`，以及用于发布、测试和
 回归控制的工程资产。
 
-- **顶刊级审稿工作流**：六角色 reviewer panel、claim dependency 分析、
-  创新性校准、决定性证据门槛，以及 Accept / Minor Revision / Major Revision /
-  Reject 推荐逻辑。
+- **风险路由的审稿工作流**：默认使用精简 `claim_gate`；明确要求全文审稿或
+  高风险升级时才使用带六角色 panel 的 `manuscript_full`；修订稿使用
+  `delta_review`。缺少决定性材料时可返回 Insufficient Information。
 - **六大领域覆盖**：生物、化学、物理、数学、医学、计算机科学 / AI，以及
   生物信息学、化学生物学、生物物理、医学 AI、计算化学、材料 AI、
   physics-informed machine learning 等融合方向。
@@ -73,10 +73,23 @@ agent host 安装。该 skill 支持 MCP-aware 工作流，但不捆绑、也不
 
 ### 更强的科学审稿深度
 
-- **默认完整审查**：不是 quick review、partial review 或普通写作反馈。
+- **默认使用最小有效 profile**：claim 级问题不加载完整 panel，但不降低证据、
+  可追溯性和严格验证标准。
+- **可复现上下文预算**：`runtime_profiles.json` 固定各 profile 的路由文件数和
+  optional allowlist 及加载字符上限。安装包验证会将全部 required 字符与允许
+  数量内最大的 optional 文件相加，最坏情况超预算即失败。
+- **可审计修订增量**：`delta_review` 将每个既有开放 finding 精确归入已解决、
+  原样延续或已失效，并为新 finding 分配稳定 ID。
+
+| Profile | Required | 最大 optional | 检查的最坏字符上限 |
+| --- | ---: | ---: | ---: |
+| `claim_gate` | 8 | 2 | 48,000 |
+| `manuscript_full` | 20 | 4 | 145,000 |
+| `delta_review` | 9 | 2 | 49,000 |
 - **决定性 readout**：每个关键批评都必须定义什么结果能够真正改变结论。
-- **Panel synthesis**：EIC、方法/统计 reviewer、领域 reviewer、跨学科 reviewer、
-  Devil's Advocate 和 editorial synthesizer 独立给出意见后再合成。
+- **按风险启用 Panel synthesis**：`manuscript_full` 或明确高风险升级时，EIC、
+  方法/统计 reviewer、领域 reviewer、跨学科 reviewer、Devil's Advocate 和
+  editorial synthesizer 独立给出意见后再合成。
 
 ### 更广的领域覆盖
 
@@ -109,7 +122,7 @@ agent host 安装。该 skill 支持 MCP-aware 工作流，但不捆绑、也不
 在 Codex 中输入：
 
 ```text
-Use $skill-installer to install https://github.com/Felix-owo/Rigorous-Reviewer/tree/v2.3.1/rigorous-reviewer
+Use $skill-installer to install https://github.com/Felix-owo/Rigorous-Reviewer/tree/v2.4.0/rigorous-reviewer
 ```
 
 安装后重启 Codex，让 skill metadata 重新加载。
@@ -118,7 +131,7 @@ Use $skill-installer to install https://github.com/Felix-owo/Rigorous-Reviewer/t
 
 ```bash
 python "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
-  --url https://github.com/Felix-owo/Rigorous-Reviewer/tree/v2.3.1/rigorous-reviewer
+  --url https://github.com/Felix-owo/Rigorous-Reviewer/tree/v2.4.0/rigorous-reviewer
 ```
 
 安装后重启 agent host。
@@ -143,7 +156,7 @@ python rigorous-reviewer/scripts/check_installable_skill.py --skill-dir rigorous
 
 ### 版本固定
 
-使用 release tag `v2.3.1` 可获得可复现安装。只有在明确想安装未发布修改时才使用
+使用 release tag `v2.4.0` 可获得可复现安装。只有在明确想安装未发布修改时才使用
 `main`：
 
 ```text
@@ -169,7 +182,7 @@ results。本仓库按 local-first 方式设计，但仍需要遵守以下规则
 ## 前置要求
 
 - **Agent host**：Codex 或其他支持 Agent Skills 的运行环境。
-- **Python**：3.10、3.11 或 3.12，用于本地 validators 和 benchmark scripts。
+- **Python**：3.10、3.11、3.12 或 3.13，用于本地 validators 和 benchmark scripts。
 - **网络**：核心验证不需要网络；文献、数据库、DOI 或 web check 可选依赖网络。
 - **MCP**：可选；本仓库不捆绑也不要求 MCP server。
 - **Companion skills**：可选；K-Dense skills 可单独安装作为检索和校准助手。
@@ -385,15 +398,21 @@ Use $skill-installer to install https://github.com/K-Dense-AI/scientific-agent-s
 
 ```bash
 python -m py_compile rigorous-reviewer/scripts/*.py
-python rigorous-reviewer/scripts/check_installable_skill.py --skill-dir rigorous-reviewer
+python rigorous-reviewer/scripts/check_installable_skill.py --package-dir rigorous-reviewer
 python rigorous-reviewer/scripts/apply_trigger_keywords.py --skill-md rigorous-reviewer/SKILL.md --check
-python rigorous-reviewer/scripts/validate_review_report.py tests/fixtures/markdown/valid_review.md --strict
+python rigorous-reviewer/scripts/validate_review_report.py tests/fixtures/markdown/valid_review.md
 python rigorous-reviewer/scripts/validate_review_report.py rigorous-reviewer/examples/full_review_example.md
-python rigorous-reviewer/scripts/lint_structured_review.py tests/fixtures/json/valid_structured_review.json --strict
+python rigorous-reviewer/scripts/lint_structured_review.py tests/fixtures/json/valid_structured_review.json
 python rigorous-reviewer/scripts/score_benchmark.py --benchmark-root benchmarks/v1.0
 python rigorous-reviewer/scripts/score_benchmark_semantic.py --benchmark-root benchmarks/v1.1-public
 python -m unittest discover -s tests
 ```
+
+科学严格检查默认开启；`--strict` 仅作为兼容参数保留。只有明确标记、且不用于
+科学或编辑决策的旧草稿才可使用 `--lenient`。宽松模式会明确输出
+`decision_eligible=false`；该模式的零退出码不能视为审稿闸门通过。
+严格报告必须且只能包含一个明确 recommendation；任何未解决的 Critical 或
+Major finding 都会阻止 Accept 与 Minor Revision。
 
 Benchmark tracks：
 
@@ -401,7 +420,7 @@ Benchmark tracks：
 - `benchmarks/v1.1-public/`：公开来源 case cards、source metadata 和短 paraphrases；
   不包含私人 manuscript 或 copyrighted full-text。
 
-CI 在 Python 3.10、3.11 和 3.12 上运行同类检查。
+CI 在 Python 3.10、3.11、3.12 和 3.13 上运行同类检查。
 
 ## 贡献
 
@@ -490,7 +509,7 @@ A: 不能。它用于结构化 critique、evidence mapping 和 failure-mode disc
   author = {{Felix-owo}},
   title = {Rigorous Reviewer: A Portable Agent Skill for Scientific Peer Review},
   year = {2026},
-  version = {2.3.1},
+  version = {2.4.0},
   url = {https://github.com/Felix-owo/Rigorous-Reviewer}
 }
 ```
@@ -498,7 +517,7 @@ A: 不能。它用于结构化 critique、evidence mapping 和 failure-mode disc
 ### Plain text
 
 ```text
-Rigorous Reviewer v2.3.1. A portable Agent Skill for scientific peer review.
+Rigorous Reviewer v2.4.0. A portable Agent Skill for scientific peer review.
 https://github.com/Felix-owo/Rigorous-Reviewer
 ```
 

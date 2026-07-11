@@ -12,7 +12,6 @@ import sys
 from pathlib import Path
 from typing import Any
 
-
 REQUIRED_TOP_LEVEL = [
     "review_id",
     "skill_version",
@@ -27,6 +26,18 @@ REQUIRED_TOP_LEVEL = [
 ]
 ALLOWED_STATUS = {"draft", "locked", "partial_material_contract", "amended"}
 ALLOWED_SEVERITY_FLOOR = {"Minor Revision", "Major Revision", "Reject"}
+NON_MEANINGFUL_MATERIAL = {
+    "n/a",
+    "na",
+    "none",
+    "unknown",
+    "unresolved",
+    "tbd",
+    "to be determined",
+    "无",
+    "未知",
+    "待定",
+}
 
 
 def load_json(path: Path) -> Any:
@@ -35,6 +46,17 @@ def load_json(path: Path) -> Any:
 
 def non_empty_string(value: Any) -> bool:
     return isinstance(value, str) and bool(value.strip())
+
+
+def meaningful_missing_material(value: Any) -> bool:
+    if not non_empty_string(value):
+        return False
+    normalized = value.strip().rstrip(".;；，。").casefold()
+    return (
+        len(value.strip()) >= 4
+        and normalized not in {item.casefold() for item in NON_MEANINGFUL_MATERIAL}
+        and not (value.strip().startswith("<") and value.strip().endswith(">"))
+    )
 
 
 def validate(contract: Any) -> list[str]:
@@ -57,8 +79,21 @@ def validate(contract: Any) -> list[str]:
         for key in ["materials_available", "missing_decisive_material"]:
             if not isinstance(material_basis.get(key), list):
                 errors.append(f"material_basis.{key} must be an array")
-        if status == "partial_material_contract" and not material_basis.get("missing_decisive_material"):
+        missing_decisive = material_basis.get("missing_decisive_material")
+        if isinstance(missing_decisive, list):
+            for idx, item in enumerate(missing_decisive):
+                if not meaningful_missing_material(item):
+                    errors.append(
+                        "material_basis.missing_decisive_material"
+                        f"[{idx}] must name a concrete missing artifact"
+                    )
+        if status == "partial_material_contract" and not missing_decisive:
             errors.append("partial_material_contract requires missing_decisive_material")
+        if isinstance(missing_decisive, list) and missing_decisive and status != "partial_material_contract":
+            errors.append(
+                "non-empty missing_decisive_material requires contract_status "
+                "partial_material_contract"
+            )
 
     claims = contract.get("central_claim_dependency_map")
     claim_ids: set[str] = set()

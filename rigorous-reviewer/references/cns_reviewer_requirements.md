@@ -84,6 +84,9 @@ Use this mental structure even if the final output differs:
 - **Reject:** the central claim is unsupported, decisive evidence would require a
   fundamentally different study, dominant alternatives cannot be excluded, or the
   claimed advance is not established even if parts are technically valid.
+- **Insufficient Information:** decisive material needed to distinguish these
+  editorial outcomes was not supplied. Name the missing material and do not infer
+  a journal decision from its absence.
 
 ## Red Flags for Unacceptable Review Quality
 

@@ -14,6 +14,57 @@
     "evidence_that_changes_recommendation",
     "prohibited_post_hoc_standard_shifts"
   ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "contract_status": {
+            "const": "partial_material_contract"
+          }
+        },
+        "required": [
+          "contract_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "material_basis": {
+            "properties": {
+              "missing_decisive_material": {
+                "minItems": 1
+              }
+            },
+            "required": [
+              "missing_decisive_material"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "material_basis": {
+            "properties": {
+              "missing_decisive_material": {
+                "minItems": 1
+              }
+            },
+            "required": [
+              "missing_decisive_material"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "contract_status": {
+            "const": "partial_material_contract"
+          }
+        }
+      }
+    }
+  ],
   "additionalProperties": true,
   "properties": {
     "review_id": { "type": "string" },
@@ -28,7 +79,13 @@
       "additionalProperties": true,
       "properties": {
         "materials_available": { "type": "array" },
-        "missing_decisive_material": { "type": "array" }
+        "missing_decisive_material": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 4
+          }
+        }
       }
     },
     "central_claim_dependency_map": {

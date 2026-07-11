@@ -1,7 +1,7 @@
 interface:
-  display_name: "Rigorous Reviewer"
-  short_description: "Portable top-journal scientific peer review"
+  display_name: "Rigorous Reviewer v2.4.0"
+  short_description: "Risk-routed, strict scientific peer review"
   brand_color: "#2563EB"
-  default_prompt: "Use $rigorous-reviewer to perform a comprehensive Markdown top-journal-level review of this manuscript, including pre-review contract lock, claim maturity gate, cross-skill claim-readout handoff when methods evidence is central, evidence isolation, panel synthesis, calibration anchors, optional MCP or companion-skill evidence checks, professional issue blocks, evidence gaps, an evidence ledger, and decisive revision actions."
+  default_prompt: "Use $rigorous-reviewer v2.4.0 to select the smallest valid runtime profile, defaulting to claim_gate. Trace the central claim through the pre-review contract, claim maturity gate, evidence ledger, and strongest alternative explanation; apply strict validation by default. Use Insufficient Information when decisive material is missing, validate claim-readout handoffs against contract 1.0.0, and use manuscript_full with six-role panel synthesis only on explicit request or documented high-risk escalation."
 policy:
   allow_implicit_invocation: true

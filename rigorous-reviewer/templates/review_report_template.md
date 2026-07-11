@@ -6,7 +6,9 @@
 
 **Manuscript material reviewed:** <main text, figures, methods, supplement, data, code, protocols>
 
-**Reviewer stance:** Comprehensive top-journal-level review.
+**Runtime profile:** <claim_gate / manuscript_full / delta_review>
+
+**Reviewer stance:** <bounded claim gate / comprehensive top-journal review / revision delta>
 
 ## 1) Category Scores
 
@@ -29,6 +31,7 @@ figures, code, protocols, or source lists.
 ## 3) Pre-Review Contract Snapshot
 
 - Contract status: <locked / partial_material_contract / amended / not saved>
+- Missing decisive material: <none or exact missing files/data/methods/results>
 - Central claim dependency map: <claim -> required evidence -> dependent figure/table/result/proof/model>
 - Decisive evidence thresholds: <what would support vs weaken/narrow each central claim>
 - Failure conditions: <conditions that force Major Revision or Reject>
@@ -171,7 +174,7 @@ lab-facing revision planning.
 
 ## 18) Overall Recommendation
 
-- Decision: <Accept / Minor Revision / Major Revision / Reject>
+- Decision: <Accept / Minor Revision / Major Revision / Reject / Insufficient Information>
 - Rationale: <one paragraph tied to scores, severity distribution, claim dependency, novelty, and feasibility>
 - Minimum bar for a stronger recommendation: <smallest decisive revision package>
 - Required claim narrowing if the bar is not met: <specific conclusion to weaken/remove/relabel>

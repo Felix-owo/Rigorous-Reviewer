@@ -1,7 +1,8 @@
 # Reviewer Panel Protocol
 
-Use this protocol for every comprehensive review. It adds independent reviewer
-perspectives without adding alternate review modes. The output remains one
+Use this protocol for `manuscript_full` or a documented high-risk escalation.
+Do not load or run it for the default `claim_gate` or routine `delta_review`.
+It adds independent reviewer perspectives while the output remains one
 integrated full-paper referee report.
 
 ## Core Rule

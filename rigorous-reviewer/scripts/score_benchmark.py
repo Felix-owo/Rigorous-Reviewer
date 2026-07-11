@@ -11,7 +11,13 @@ from pathlib import Path
 
 
 VALID_SEVERITIES = {"Critical": 3, "Major": 2, "Minor": 1}
-VALID_RECOMMENDATIONS = {"Accept", "Minor Revision", "Major Revision", "Reject"}
+VALID_RECOMMENDATIONS = {
+    "Accept",
+    "Minor Revision",
+    "Major Revision",
+    "Reject",
+    "Insufficient Information",
+}
 
 
 def load_json(path: Path) -> dict:

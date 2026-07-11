@@ -1,7 +1,8 @@
 # Claim Maturity Gate
 
 Use before final recommendation to state how mature the central claim is,
-separately from Accept / Minor Revision / Major Revision / Reject. This borrows
+separately from Accept / Minor Revision / Major Revision / Reject / Insufficient
+Information. This borrows
 protocol-readiness logic for manuscript evidence strength.
 
 ## Claim maturity levels

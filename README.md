@@ -4,8 +4,8 @@
 
 [![License: MPL-2.0](https://img.shields.io/badge/License-MPL--2.0-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Standard-Agent_Skills-blueviolet.svg)](https://agentskills.io/specification)
-[![Version](https://img.shields.io/badge/Version-v2.3.1-blue.svg)](CHANGELOG.md)
-[![Python](https://img.shields.io/badge/Python-3.10--3.12-3776AB.svg)](pyproject.toml)
+[![Version](https://img.shields.io/badge/Version-v2.4.0-blue.svg)](CHANGELOG.md)
+[![Python](https://img.shields.io/badge/Python-3.10--3.13-3776AB.svg)](pyproject.toml)
 [![Works with](https://img.shields.io/badge/Works_with-Codex_%7C_Claude_Code_%7C_Cursor-blue.svg)](docs/compatibility/agent_matrix.md)
 
 `Rigorous Reviewer` is a portable Agent Skill for elite scientific peer review.
@@ -24,9 +24,10 @@ This repository provides one installable skill package, `rigorous-reviewer/`,
 plus release engineering assets that make the skill auditable and regression
 resistant.
 
-- **Top-journal review workflow**: six reviewer perspectives, claim dependency
-  analysis, novelty calibration, decisive evidence thresholds, and final
-  Accept / Minor Revision / Major Revision / Reject recommendation logic.
+- **Risk-routed review workflow**: a bounded `claim_gate` by default,
+  `manuscript_full` with six reviewer perspectives when explicitly requested or
+  risk-escalated, and `delta_review` for revisions. Recommendations include
+  Insufficient Information when decisive material is missing.
 - **Six-domain coverage**: biology, chemistry, physics, mathematics, medicine,
   computer science / AI, and fusion fields such as bioinformatics, chemical
   biology, biophysics, medical AI, computational chemistry, materials AI, and
@@ -82,13 +83,26 @@ Each release should preserve:
 
 ### Stronger scientific review
 
-- **Depth by default**: the skill performs comprehensive full-paper review, not
-  quick review, partial review, or generic writing feedback.
+- **Smallest valid profile by default**: claim-level questions do not load a full
+  panel; scientific strictness and traceability remain unchanged.
+- **Reproducible context budgets**: `runtime_profiles.json` fixes the routed-file
+  count, optional allowlist, and loaded-character ceiling for each profile.
+  Package validation adds all required characters to the largest allowed optional
+  files and fails when that reproducible worst case exceeds its budget.
+- **Auditable revision deltas**: `delta_review` accounts for every prior open
+  finding exactly once as resolved, carried forward, or stale, while assigning
+  stable IDs to new findings.
+
+| Profile | Required | Max optional | Checked worst-case characters |
+| --- | ---: | ---: | ---: |
+| `claim_gate` | 8 | 2 | 48,000 |
+| `manuscript_full` | 20 | 4 | 145,000 |
+| `delta_review` | 9 | 2 | 49,000 |
 - **Decisive readouts**: every major criticism must define what result would
   actually change the conclusion.
-- **Panel synthesis**: EIC, methods/statistics, domain, interdisciplinary,
+- **Escalated panel synthesis**: EIC, methods/statistics, domain, interdisciplinary,
   Devil's Advocate, and editorial synthesis passes reduce single-perspective
-  blind spots.
+  blind spots for `manuscript_full` and documented high-risk escalations.
 
 ### Broader domain coverage
 
@@ -126,7 +140,7 @@ Each release should preserve:
 Ask Codex:
 
 ```text
-Use $skill-installer to install https://github.com/Felix-owo/Rigorous-Reviewer/tree/v2.3.1/rigorous-reviewer
+Use $skill-installer to install https://github.com/Felix-owo/Rigorous-Reviewer/tree/v2.4.0/rigorous-reviewer
 ```
 
 Restart Codex after installation so the skill metadata is reloaded.
@@ -135,7 +149,7 @@ Restart Codex after installation so the skill metadata is reloaded.
 
 ```bash
 python "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
-  --url https://github.com/Felix-owo/Rigorous-Reviewer/tree/v2.3.1/rigorous-reviewer
+  --url https://github.com/Felix-owo/Rigorous-Reviewer/tree/v2.4.0/rigorous-reviewer
 ```
 
 Restart the agent host after installation.
@@ -161,7 +175,7 @@ manual copy or the Codex `$skill-installer` flow above.
 
 ### Version pinning
 
-Use the release tag `v2.3.1` for reproducible installs. Use the `main` branch
+Use the release tag `v2.4.0` for reproducible installs. Use the `main` branch
 only when you intentionally want unreleased changes:
 
 ```text
@@ -191,7 +205,7 @@ Security rules:
 ## Prerequisites
 
 - **Agent host**: Codex or another runtime that supports Agent Skills.
-- **Python**: 3.10, 3.11, or 3.12 for local validators and benchmark scripts.
+- **Python**: 3.10, 3.11, 3.12, or 3.13 for local validators and benchmark scripts.
 - **Network**: not required for core validation; optional for host-provided
   literature, database, DOI, or web checks.
 - **MCP**: optional. No MCP server is required or bundled.
@@ -432,15 +446,22 @@ Run the full local validation chain before publishing a release:
 
 ```bash
 python -m py_compile rigorous-reviewer/scripts/*.py
-python rigorous-reviewer/scripts/check_installable_skill.py --skill-dir rigorous-reviewer
+python rigorous-reviewer/scripts/check_installable_skill.py --package-dir rigorous-reviewer
 python rigorous-reviewer/scripts/apply_trigger_keywords.py --skill-md rigorous-reviewer/SKILL.md --check
-python rigorous-reviewer/scripts/validate_review_report.py tests/fixtures/markdown/valid_review.md --strict
+python rigorous-reviewer/scripts/validate_review_report.py tests/fixtures/markdown/valid_review.md
 python rigorous-reviewer/scripts/validate_review_report.py rigorous-reviewer/examples/full_review_example.md
-python rigorous-reviewer/scripts/lint_structured_review.py tests/fixtures/json/valid_structured_review.json --strict
+python rigorous-reviewer/scripts/lint_structured_review.py tests/fixtures/json/valid_structured_review.json
 python rigorous-reviewer/scripts/score_benchmark.py --benchmark-root benchmarks/v1.0
 python rigorous-reviewer/scripts/score_benchmark_semantic.py --benchmark-root benchmarks/v1.1-public
 python -m unittest discover -s tests
 ```
+
+Scientific strict checks are enabled by default. `--strict` remains a compatible
+no-op flag; use `--lenient` only for explicitly identified legacy drafts that are
+not used for a scientific or editorial decision. Lenient validation emits
+`decision_eligible=false`; a zero exit status in that mode is not a review gate.
+Strict reports must contain exactly one explicit recommendation. Unresolved
+Critical or Major findings block both Accept and Minor Revision.
 
 Benchmark tracks:
 
@@ -449,7 +470,7 @@ Benchmark tracks:
 - `benchmarks/v1.1-public/`: public-source case cards with source metadata and
   short paraphrases; no private manuscripts or copyrighted full-text articles.
 
-CI runs the same categories of checks across Python 3.10, 3.11, and 3.12.
+CI runs the same categories of checks across Python 3.10, 3.11, 3.12, and 3.13.
 
 ## Contributing
 
@@ -551,7 +572,7 @@ If you use this skill in a research workflow, cite the repository and version.
   author = {{Felix-owo}},
   title = {Rigorous Reviewer: A Portable Agent Skill for Scientific Peer Review},
   year = {2026},
-  version = {2.3.1},
+  version = {2.4.0},
   url = {https://github.com/Felix-owo/Rigorous-Reviewer}
 }
 ```
@@ -559,7 +580,7 @@ If you use this skill in a research workflow, cite the repository and version.
 ### Plain text
 
 ```text
-Rigorous Reviewer v2.3.1. A portable Agent Skill for scientific peer review.
+Rigorous Reviewer v2.4.0. A portable Agent Skill for scientific peer review.
 https://github.com/Felix-owo/Rigorous-Reviewer
 ```
 

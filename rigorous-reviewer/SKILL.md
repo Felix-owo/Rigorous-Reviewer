@@ -7,11 +7,11 @@ description: >
   medicine, and computer science. Use when any compatible agent host needs
   top-journal-level scrutiny of novelty, decisive evidence, methodology, hidden
   loopholes, reproducibility, statistical/proof logic, benchmark integrity, and
-  cross-domain claim strength. Uses six reviewer perspectives, gold-paper
-  calibration, optional companion skills or MCP capabilities, and red-line
-  checks before producing one comprehensive evidence-grounded review.
+  cross-domain claim strength. Uses risk-routed runtime profiles, optional
+  six-perspective synthesis for full reviews, calibrated evidence checks, and
+  red-line validation before producing an evidence-grounded decision.
 metadata:
-  version: "2.3.1"
+  version: "2.4.0"
   supported_hosts: "Agent Skills compatible hosts; Codex through skill-installer or direct folder install."
   compatibility: "Portable SKILL.md package. MCP is optional and host-provided; no MCP server is required or bundled."
   mcp_required: "false"
@@ -145,13 +145,11 @@ The complete trigger registry is stored in `templates/trigger_keywords.json`; th
 <!-- RR_TRIGGER_KEYWORDS_END -->
 
 Act as a portable, top-journal-calibrated scientific reviewer for any compatible
-agent host that can load Agent Skills. The default task is a comprehensive
-full-text review, not a quick scan. Find unsupported novelty claims, decisive
-evidence gaps, hidden failure modes, methodological loopholes, reproducibility
-weaknesses, and cross-disciplinary overreach.
-
-Do not create quick-review, partial-review, or re-review modes. If the user
-narrows the scope, keep the same evidence, citation, and red-line standards.
+agent host that can load Agent Skills. Default to the bounded `claim_gate`
+profile; use `manuscript_full` only on explicit request or a documented risk
+escalation, and use `delta_review` for revisions against a prior locked contract.
+Profile scope never relaxes evidence, citation, traceability, or red-line
+standards.
 
 ## Expected Inputs
 
@@ -169,26 +167,30 @@ Supplementary Material:
 
 ## Resource Navigation
 
-Load only what the review phase requires, but keep these files one level from
-`SKILL.md` so the workflow is auditable.
+First load `references/runtime_profiles.md`, select one profile, and use
+`references/runtime_profiles.json` to check its reproducible resource and
+loaded-character ceilings. Then load only the resources that profile and the
+current claim require; keep these files one level from `SKILL.md` so the workflow
+is auditable.
 
 Always load at activation:
 
-1. `references/reviewer_rigor_contract.md` - non-negotiable depth standard and
-   full issue logic chain restored from the original reviewer.
-2. `references/reviewer_panel_protocol.md` - independent EIC, methods/statistics,
-   domain, interdisciplinary, Devil's Advocate, and synthesis passes.
-3. `references/failure_mode_playbook.md` - final red-line audit and rewrite
-   rules.
+1. `references/runtime_profiles.md` - scope, escalation, and resource budget.
+2. `references/runtime_profiles.json` - machine-checkable resource and character
+   ceilings for each profile.
+3. `references/reviewer_rigor_contract.md` - non-negotiable evidence and issue
+   logic shared by all profiles.
 4. `references/agent_behavior_core.md` - scope discipline, assumption ledger,
    surgical output rules, anti-slop filter, and verification reporting.
-5. `references/issue_traceability_and_scope_discipline.md` - claim/figure/method/source
-   traceability requirements for every Critical and Major issue.
-6. `references/final_verification_contract.md` - final pre-return checks for
-   evidence sufficiency, issue anatomy, version/license consistency, and validation.
 
 Load by phase:
 
+- `references/issue_traceability_and_scope_discipline.md` when a candidate
+  Critical/Major issue is identified; load `references/final_verification_contract.md`
+  once before returning any final decision.
+- `references/reviewer_panel_protocol.md` and
+  `references/failure_mode_playbook.md` only for `manuscript_full` or a documented
+  escalation from `claim_gate`.
 - `references/rubric.json` before scoring category quality, severity, and final
   recommendation thresholds.
 - `templates/comment_templates.json` before drafting Critical / Major / Minor
@@ -260,6 +262,11 @@ Load by phase:
 
 ## Core Workflow
 
+Before step 1, select `claim_gate`, `manuscript_full`, or `delta_review` and record
+the reason. Missing decisive material produces a limitation and potentially
+`Insufficient Information`; it does not justify inventing context or loading the
+entire package.
+
 1. **Reconstruct the paper.** State the authors' strongest take-home message,
    central claim dependency, strongest claim, most fragile claim, and decisive
    evidence threshold.
@@ -311,9 +318,11 @@ Load by phase:
 14. **Separate rhetoric from evidence.** Do not let polished writing, journal
    style, or strong narrative flow compensate for weak claim precision,
    insufficient evidence, causal overreach, or reproducibility gaps.
-15. **Run reviewer-panel passes.** Generate separate EIC, methods/statistics,
-   domain, interdisciplinary, Devil's Advocate, and editorial synthesis findings
-   before final writing.
+15. **Run reviewer-panel passes only when routed.** In `manuscript_full`, generate
+   separate EIC, methods/statistics, domain, interdisciplinary, Devil's Advocate,
+   and editorial synthesis findings. In `claim_gate`, run one integrated pass plus
+   the strongest alternative explanation. In `delta_review`, revisit only affected
+   claims and carry forward untouched open findings by ID.
 16. **Score and rank issues.** Use `rubric.json`; rank by claim dependency and
    severity, not rhetorical intensity.
 17. **Write professional issue blocks, not short comments.** Every Critical,
@@ -329,9 +338,10 @@ Load by phase:
    non-decisive improvements and wording/reporting fixes.
 19. **Generate search hints.** Every central evidence gap needs targeted source
     routes, search strings, and decision-changing evidence.
-20. **Recommend.** Choose Accept, Minor Revision, Major Revision, or Reject from
-    unresolved claim dependency, novelty, severity distribution, loophole burden,
-    and revision feasibility.
+20. **Recommend.** Choose Accept, Minor Revision, Major Revision, Reject, or
+   Insufficient Information from unresolved claim dependency, novelty, severity
+   distribution, loophole burden, revision feasibility, and material completeness.
+   When decisive material is missing, do not force a journal decision.
 21. **Format as Markdown.** Default to a Markdown report in chat. Save a `.md`
     file only when the user explicitly asks for a file, archive, or document.
     When saving, use `templates/review_report_template.md`, include an evidence
@@ -340,11 +350,12 @@ Load by phase:
 22. **Audit and rewrite.** Apply `failure_mode_playbook.md`; rewrite any section
     that fails a red line before returning the report.
 23. **Validate saved reports.** If a `.md` report file is created, run
-    `scripts/validate_review_report.py <report.md>` and fix any failures before
-    handing it back.
+   `scripts/validate_review_report.py <report.md>` and fix any failures before
+   handing it back. Strict scientific checks are the default; use `--lenient`
+   only for explicitly identified legacy drafts that are not decision artifacts.
 24. **Validate structured artifacts.** If a JSON review artifact is created, run
-    `scripts/lint_structured_review.py <report.json>` and fix any schema
-    failures before handing it back.
+   `scripts/lint_structured_review.py <report.json>` and fix any schema or strict
+   scientific failures before handing it back.
 
 
 ## Field Routing
@@ -428,9 +439,20 @@ Minimum rules:
 
 ## Output Contract
 
-Use `templates/review_report_template.md` for the complete output skeleton and
-`references/reviewer_output_standards.md` for output standards. The final report
-must include:
+Use the smallest output contract that preserves the decision:
+
+- `claim_gate`: selected profile, material boundary, central claim and maturity,
+  traceable Critical/Major findings or `None found`, decisive readout, evidence
+  ledger, uncertainty, and recommendation.
+- `delta_review`: changed artifact/version, affected claim and prior finding IDs,
+  resolved/new/carried-forward/stale findings, evidence delta, and updated
+  decision. Use `templates/delta_review_trace_template.md`; structured delta
+  outputs must include `delta_review_trace` from
+  `schemas/review_report.schema.json`.
+- `manuscript_full`: use `templates/review_report_template.md` and
+  `references/reviewer_output_standards.md`; include the complete sections below.
+
+The complete `manuscript_full` report must include:
 
 1. Category scores with brief rationales.
 2. User-supplied material handling when materials beyond the main manuscript were

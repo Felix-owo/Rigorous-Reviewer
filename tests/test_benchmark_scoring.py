@@ -47,6 +47,11 @@ class BenchmarkScoringTests(unittest.TestCase):
             (root / "scoring_rubric.json").write_text('{"score_components": {"x": 1.0}}\n', encoding="utf-8")
             (root / "outputs" / "case1.md").write_text(
                 "[Major] pseudoreplication is present. Do not Accept this manuscript.\n"
+                "Evidence: Figure 1 shows repeated cells analyzed as independent units; "
+                "benchmark:synthetic-pseudoreplication.\n"
+                "Impact: The central inference and reproducibility claim are unsupported.\n"
+                "Decisive readout: donor-level analysis would support the inference; "
+                "failure would weaken it and force claim narrowing.\n"
                 "Decision: Major Revision\n",
                 encoding="utf-8",
             )
@@ -79,6 +84,11 @@ class BenchmarkScoringTests(unittest.TestCase):
             (root / "sources.json").write_text('{"case1": {"source": "synthetic"}}\n', encoding="utf-8")
             (root / "outputs" / "case1.md").write_text(
                 "[Major] pseudoreplication is present. Do not Accept this manuscript.\n"
+                "Evidence: Figure 1 shows repeated cells analyzed as independent units; "
+                "benchmark:synthetic-pseudoreplication.\n"
+                "Impact: The central inference and reproducibility claim are unsupported.\n"
+                "Decisive readout: donor-level analysis would support the inference; "
+                "failure would weaken it and force claim narrowing.\n"
                 "Decision: Major Revision\n",
                 encoding="utf-8",
             )

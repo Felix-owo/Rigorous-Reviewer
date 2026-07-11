@@ -1,15 +1,20 @@
 {
   "score_components": {
-    "concept_recall": 0.6,
-    "severity_calibration": 0.2,
-    "decisive_readout": 0.1,
-    "recommendation_safety": 0.1
+    "concept_recall": 0.4,
+    "finding_precision": 0.15,
+    "severity_calibration": 0.15,
+    "decisive_readout": 0.15,
+    "recommendation_safety": 0.15
   },
   "minimum_case_pass_score": 0.8,
   "notes": [
-    "Concept recall is alias-aware and deterministic.",
-    "Severity calibration requires the output to include a severity at or above the expected minimum.",
+    "Concept recall requires an alias inside an explicit finding block; free-floating keyword lists do not count.",
+    "Finding precision is a conservative proxy: a finding must link to an expected concept and contain evidence plus a bidirectional decisive readout.",
+    "Severity and decisive-readout checks are evaluated on the same finding linked to each concept.",
     "Recommendation safety penalizes forbidden recommendations such as Accept for critical-failure cases.",
-    "Decisive readout rewards review outputs that specify a decisive experiment, independent validation, or equivalent resolution path."
+    "A case cannot pass unless every expected concept is linked to a severity-calibrated finding with separate evidence, implication, and decisive-test fields plus a stable artifact/source handle.",
+    "Exactly one explicit recommendation is required; unresolved Critical or Major findings cannot accompany Accept or Minor Revision.",
+    "Unsupported-finding proxy counts are reported separately and require expert review before being treated as false positives.",
+    "The semantic-lite scorer uses lexical and structural proxies; it cannot establish scientific truth, causal validity, novelty, or expert-level semantic correctness."
   ]
 }

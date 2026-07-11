@@ -137,10 +137,14 @@ Do not ask for broad new projects unless the central claim requires them.
 ## Overall Recommendation Standard
 
 The recommendation should read like an editorial decision summary, not a grade.
+State exactly one Decision value; do not list alternatives such as both Major
+Revision and Reject. Any unresolved Critical or Major issue blocks Accept and
+Minor Revision under the bundled validator contract.
 
 Include:
 
-- **Decision:** Accept, Minor Revision, Major Revision, or Reject.
+- **Decision:** Accept, Minor Revision, Major Revision, Reject, or Insufficient
+  Information.
 - **Central reason:** one or two sentences linking severity pattern to claim
   dependency, novelty, and loophole burden.
 - **Minimum bar for a stronger recommendation:** smallest decisive revision package.
@@ -149,6 +153,9 @@ Include:
 
 Use this calibration:
 
+- **Insufficient Information:** missing decisive manuscript material prevents a
+  defensible editorial decision. State exactly what is missing and which decision
+  boundary it controls; do not use this label merely because uncertainty remains.
 - **Major Revision:** promising and potentially publishable, but central claims
   require additional analyses, controls, characterization, proof repair, stronger
   benchmarks, clinical external validation, reporting, or claim narrowing.

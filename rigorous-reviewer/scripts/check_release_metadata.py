@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
-"""Check release metadata consistency for rigorous-reviewer.
+"""Check repository release metadata consistency for rigorous-reviewer.
 
 This script validates repository metadata that has drifted in previous releases:
 README badges and install URLs, pyproject version/license, changelog top entry,
 benchmark latest version, documentation references, validation report, agent
-metadata, and synthetic fixture version/identifier hygiene.
+metadata, and synthetic fixture version/identifier hygiene. This is intentionally
+repository-only; installed packages self-validate with check_installable_skill.py.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
 from pathlib import Path
+
+from check_installable_skill import CANONICAL_HANDOFF_SHA256
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SKILL_DIR = REPO_ROOT / "rigorous-reviewer"
@@ -21,6 +25,7 @@ VERSIONED_TEXT_FILES = [
     "README.zh-CN.md",
     "docs/compatibility/agent_matrix.md",
     "docs/routing/trigger_keyword_support.md",
+    "docs/release_notes/v2.4.0.md",
     "VALIDATION_REPORT.md",
 ]
 FORBIDDEN_RELEASE_MARKERS = [
@@ -56,12 +61,28 @@ def reject_contains(errors: list[str], rel: str, text: str, markers: list[str]) 
 
 def main() -> int:
     errors: list[str] = []
+    if not (REPO_ROOT / "pyproject.toml").is_file():
+        print(
+            "[ERROR] release metadata validation requires a repository checkout; "
+            "run scripts/check_installable_skill.py --package-dir <installed-package> "
+            "for an installed artifact",
+            file=sys.stderr,
+        )
+        return 2
     version = skill_version()
     tag = f"v{version}"
 
     skill_text = read(SKILL_DIR / "SKILL.md")
     if "license: MPL-2.0" not in skill_text:
         errors.append("SKILL.md license must be MPL-2.0")
+
+    handoff_schema = SKILL_DIR / "schemas" / "claim_readout_handoff.schema.json"
+    actual_handoff_hash = hashlib.sha256(handoff_schema.read_bytes()).hexdigest()
+    if actual_handoff_hash != CANONICAL_HANDOFF_SHA256:
+        errors.append(
+            "claim_readout_handoff.schema.json canonical SHA-256 mismatch: "
+            f"expected {CANONICAL_HANDOFF_SHA256}, found {actual_handoff_hash}"
+        )
 
     license_text = read(REPO_ROOT / "LICENSE")
     if not license_text.startswith("Mozilla Public License Version 2.0"):
@@ -83,7 +104,13 @@ def main() -> int:
             errors.append(f"{rel} must mention current tag {tag}")
 
     agent = read(SKILL_DIR / "agents" / "openai.yaml")
-    for required in ["Rigorous Reviewer", "pre-review contract", "claim maturity gate", "evidence ledger"]:
+    for required in [
+        "Rigorous Reviewer",
+        tag,
+        "pre-review contract",
+        "claim maturity gate",
+        "evidence ledger",
+    ]:
         if required not in agent:
             errors.append(f"agents/openai.yaml missing expected metadata phrase {required!r}")
 
@@ -104,6 +131,12 @@ def main() -> int:
         errors.append("benchmarks/benchmark_results.json latest_evaluated_version does not match SKILL.md")
     if not any(item.get("version") == tag for item in benchmark.get("results", [])):
         errors.append(f"benchmarks/benchmark_results.json missing result row for {tag}")
+    current_results = [item for item in benchmark.get("results", []) if item.get("version") == tag]
+    for item in current_results:
+        if item.get("model_outputs_scored") is not False:
+            errors.append(f"{tag} must keep model_outputs_scored=false until real outputs are scored")
+        if any(key in item for key in ["accuracy", "mean_score", "pass_rate"]):
+            errors.append(f"{tag} must not claim accuracy/mean_score/pass_rate without model outputs")
 
     leaderboard = read(REPO_ROOT / "benchmarks" / "leaderboard.md")
     if f"| {tag} |" not in leaderboard:

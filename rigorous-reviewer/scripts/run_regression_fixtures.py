@@ -29,6 +29,8 @@ def main() -> int:
         elif path.name.startswith("contract_"):
             failures += run([sys.executable, str(ROOT / "scripts" / "check_review_contract.py"), str(path)])
         elif path.name.startswith("review_"):
+            # Scientific strictness is the validator default. Keep the runner on
+            # that path so a fixture cannot silently bypass evidence checks.
             failures += run([sys.executable, str(ROOT / "scripts" / "lint_structured_review.py"), str(path)])
         else:
             print(f"Skipping unrecognized fixture: {path.name}")
