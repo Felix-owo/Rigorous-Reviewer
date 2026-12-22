@@ -29,8 +29,10 @@ VERSIONED_TEXT_FILES = [
     "VALIDATION_REPORT.md",
 ]
 FORBIDDEN_RELEASE_MARKERS = [
-    "License-MIT",
-    "License: MIT",
+    "License-MIT-",
+    "License: MIT]",
+    "License-MPL--2.0",
+    "License: MPL-2.0",
     "tree/v2.1.3/rigorous-reviewer",
 ]
 
@@ -73,8 +75,8 @@ def main() -> int:
     tag = f"v{version}"
 
     skill_text = read(SKILL_DIR / "SKILL.md")
-    if "license: MPL-2.0" not in skill_text:
-        errors.append("SKILL.md license must be MPL-2.0")
+    if "license: LicenseRef-MITNC-1.0" not in skill_text.splitlines():
+        errors.append("SKILL.md license must be LicenseRef-MITNC-1.0")
 
     handoff_schema = SKILL_DIR / "schemas" / "claim_readout_handoff.schema.json"
     actual_handoff_hash = hashlib.sha256(handoff_schema.read_bytes()).hexdigest()
@@ -85,8 +87,12 @@ def main() -> int:
         )
 
     license_text = read(REPO_ROOT / "LICENSE")
-    if not license_text.startswith("Mozilla Public License Version 2.0"):
-        errors.append("Root LICENSE must contain MPL-2.0 text")
+    if not license_text.startswith(
+        "MIT + NO CLAUDE License (MITNC-1.0)\nSPDX-License-Identifier: LicenseRef-MITNC-1.0\n"
+    ) or "2. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS." not in license_text:
+        errors.append("Root LICENSE must contain MITNC-1.0 text")
+    if read(SKILL_DIR / "LICENSE") != license_text:
+        errors.append("Installable skill LICENSE must match the root LICENSE")
 
     for rel in ["README.md", "README.zh-CN.md"]:
         text = read(REPO_ROOT / rel)
@@ -94,7 +100,7 @@ def main() -> int:
             errors,
             rel,
             text,
-            ["License-MPL--2.0", "License: MPL-2.0", f"Version-{tag}", f"tree/{tag}/rigorous-reviewer"],
+            ["License-MITNC--1.0", "License: MITNC-1.0", f"Version-{tag}", f"tree/{tag}/rigorous-reviewer"],
         )
         reject_contains(errors, rel, text, FORBIDDEN_RELEASE_MARKERS)
 
@@ -117,10 +123,14 @@ def main() -> int:
     pyproject = read(REPO_ROOT / "pyproject.toml")
     if f'version = "{version}"' not in pyproject:
         errors.append("pyproject.toml version does not match SKILL.md")
-    if 'license = { text = "MPL-2.0" }' not in pyproject:
-        errors.append("pyproject.toml license must be MPL-2.0")
-    if "MIT License" in pyproject:
-        errors.append("pyproject.toml still contains MIT classifier")
+    require_contains(
+        errors,
+        "pyproject.toml",
+        pyproject,
+        ['license = "LicenseRef-MITNC-1.0"', 'license-files = ["LICENSE"]'],
+    )
+    if "License :: OSI Approved" in pyproject:
+        errors.append("pyproject.toml still contains an OSI Approved classifier")
 
     changelog = read(REPO_ROOT / "CHANGELOG.md")
     if not re.search(rf"^##\s+{re.escape(tag)}\s*$", changelog, flags=re.MULTILINE):

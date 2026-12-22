@@ -19,6 +19,7 @@ from pathlib import Path
 REQUIRED_DIRS = ["references", "templates", "scripts", "schemas", "examples", "agents"]
 
 REQUIRED_FILES = [
+    "LICENSE",
     "SKILL.md",
     "references/rubric.json",
     "references/reviewer_rigor_contract.md",

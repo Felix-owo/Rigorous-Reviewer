@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-[![License: MPL-2.0](https://img.shields.io/badge/License-MPL--2.0-blue.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Standard-Agent_Skills-blueviolet.svg)](https://agentskills.io/specification)
 [![Version](https://img.shields.io/badge/Version-v2.4.0-blue.svg)](CHANGELOG.md)
 [![Python](https://img.shields.io/badge/Python-3.10--3.13-3776AB.svg)](pyproject.toml)
@@ -561,4 +561,4 @@ disclosure。可选工具路由政策参考公开
 
 ## 许可证
 
-MPL-2.0。见 `LICENSE`。
+本项目采用 [MIT + NO CLAUDE 许可证（MITNC-1.0）](LICENSE)。

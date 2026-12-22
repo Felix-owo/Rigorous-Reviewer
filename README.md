@@ -2,7 +2,7 @@
 
 [中文版](README.zh-CN.md)
 
-[![License: MPL-2.0](https://img.shields.io/badge/License-MPL--2.0-blue.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Standard-Agent_Skills-blueviolet.svg)](https://agentskills.io/specification)
 [![Version](https://img.shields.io/badge/Version-v2.4.0-blue.svg)](CHANGELOG.md)
 [![Python](https://img.shields.io/badge/Python-3.10--3.13-3776AB.svg)](pyproject.toml)
@@ -628,4 +628,4 @@ remain under their own licenses.
 
 ## License
 
-MPL-2.0. See `LICENSE`.
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE).

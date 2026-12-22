@@ -19,7 +19,7 @@ metadata:
   data_access_level: "raw_or_verified"
   task_type: "open-ended scientific peer review"
   ground_truth_policy: "Rubrics and calibration anchors define standards, not answer keys; gold labels are runtime-supplied only."
-license: MPL-2.0
+license: LicenseRef-MITNC-1.0
 ---
 
 # Rigorous Reviewer
